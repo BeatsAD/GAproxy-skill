@@ -31,7 +31,26 @@
 ## 执行安装
 
 1. 若本机已有 Python 3，从项目的[安装器源码](https://raw.githubusercontent.com/BeatsAD/GAproxy-skill/main/scripts/install_skill.py)下载 `install_skill.py` 到工作目录，查看源码后在当前主机运行。以 WorkBuddy 为例，macOS 用 `python3 install_skill.py --agent workbuddy`，Windows 用 `py -3 install_skill.py --agent workbuddy` 或 `python install_skill.py --agent workbuddy`。把 `workbuddy` 换成表里的当前宿主。安装器只下载和写入 Skill 文件。它会检查版本化包的 SHA-256，同一版本重复执行会保留已安装文件，发现不同内容会停止并报告路径。
-2. 若本机没有 Python 3，由 AI 工具使用本机文件操作或系统内置命令完成安装。下载 [v0.1.0 Skill ZIP](https://github.com/BeatsAD/GAproxy-skill/releases/download/v0.1.0/google-desktop-oauth-triage.zip)到临时目录。macOS 可用 `curl` 下载、`shasum -a 256` 校验和 `ditto -x -k` 解压，Windows 可用 `Invoke-WebRequest`、`Get-FileHash -Algorithm SHA256` 和 `Expand-Archive`。SHA-256 应为 `34ef76563ff872c03b0fcad14adb591e831c0ff80317e176d0199caff2dbc5c7`。核对包中只有一个 `google-desktop-oauth-triage` 文件夹，内含 `SKILL.md`、`references/`、`scripts/` 和 `LICENSE`。将完整文件夹放到已验证的 Skills 根目录。保留与包内容不同的同名现有技能并报告冲突。
+2. 若本机没有 Python 3，由 AI 工具使用本机文件操作或系统内置命令完成安装。下载 [v0.2.0 Skill ZIP](https://github.com/BeatsAD/GAproxy-skill/releases/download/v0.2.0/google-desktop-oauth-triage.zip)到临时目录。macOS 可用 `curl` 下载、`shasum -a 256` 校验和 `ditto -x -k` 解压，Windows 可用 `Invoke-WebRequest`、`Get-FileHash -Algorithm SHA256` 和 `Expand-Archive`。SHA-256 应为 `4b68e8bd7817090f77e50df8433795ed45eea933c845d8b165cf868ea9c30a34`。核对包中只有一个 `google-desktop-oauth-triage` 文件夹，内含 `SKILL.md`、`references/`、`scripts/` 和 `LICENSE`。将完整文件夹放到已验证的 Skills 根目录。保留与包内容不同的同名现有技能并报告冲突。
 3. 核对目标文件夹下的 `SKILL.md`、`references/macos.md`、`references/windows.md` 和 `scripts/probe_google_token.py` 与发布包一致。若宿主支持刷新或列出技能，使用其本机入口确认能识别 `google-desktop-oauth-triage`。只有文件级验证时，报告「已安装到磁盘」，同时给出路径。后续一句话调用时，若当前会话仍未刷新，可直接读取该本机路径下的 `SKILL.md` 及其引用的文件。
 
 本次请求只安装技能。应用登录排查和代理修复由下一条调用指令发起。
+
+## 已安装旧版时升级或回退
+
+用户明确要求升级后，带上 `--upgrade` 运行安装器。新版先在同一文件系统准备好，再把旧版移到 Skills 根目录外的备份位置。保存输出的 `BACKUP_PATH`，并验证客户端能识别新版。若切换失败，安装器会尝试恢复原 Skill。
+
+用户要求回退时，使用同一个 `--agent` 或 `--skills-dir`，并传入升级实际给出的 `--rollback "<BACKUP_PATH>"`。回退也会备份当时正在使用的版本。无 Python 时，应先校验 ZIP，再用本机文件工具把旧 Skill 移到 Skills 根目录外的备份位置，放入新版。放入失败时把旧版移回原位。
+
+## 如何判断安装失败
+
+| 状态 | 接下来检查 |
+| --- | --- |
+| `DOWNLOAD_FAILED` / `ARCHIVE_READ_FAILED` | 分别检查 GitHub 下载路径或本地 ZIP。宿主若能独立下载，可交给安装器 `--archive`。 |
+| `PACKAGE_INVALID` | 包校验失败。重新获取对应的 GitHub 发布包，校验后再安装。 |
+| `PROFILE_NOT_FOUND` / `PROFILE_AMBIGUOUS` | 定位豆包当前「本地电脑」工作配置。已有多个目录时，只写当前配置。 |
+| `DESTINATION_FAILED` / `WRITE_DENIED` / `WRITE_FAILED` | 检查有效 Skills 目录、当前用户的写入权限，以及安装器报告的文件错误。 |
+| `INSTALL_CONFLICT` | 同名安装与发布包不同。确认用户要升级时使用 `--upgrade`。 |
+| `INSTALL_BUSY` | 安装器已经在使用目标位置，按错误提示检查锁的进程。 |
+| `BACKUP_INVALID` / `RESTORE_NEEDED` | 核对备份对应的 Skill 目录。发生切换及恢复失败时，按报告的备份路径执行回退。 |
+| `CLIENT_DISCOVERY_UNVERIFIED` | 安装器完成了磁盘操作。接着用工具的刷新、技能列表或已安装目录验证调用。 |

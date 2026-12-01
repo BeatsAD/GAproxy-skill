@@ -26,6 +26,8 @@ Fix network-related sign-in failures in Gemini and Antigravity on Windows and ma
 
 两步由 AI 工具执行。系统或工具弹出的权限批准仍由你确认，Google 账号授权也由你完成。安装目录和验证步骤见[自动安装入口](INSTALL.md)。
 
+已有旧版时，对同一个 AI 工具说「请按自动安装入口升级 GAproxy-skill，并告诉我旧版备份路径」。需要恢复旧版时，让工具使用安装器报告的备份路径回退。[升级与回退](INSTALL.md#已安装旧版时升级或回退)
+
 ## 什么情况适合用
 
 - 浏览器提示授权成功，Gemini 或 Antigravity 仍停在登录页。
@@ -104,7 +106,7 @@ py -3 skills/google-desktop-oauth-triage/scripts/probe_google_token.py --proxy h
 ## 验证范围
 
 - **macOS 实机**。已验证 Gemini 开启 Clash Verge TUN 后完成登录并在重开后进入聊天界面。已验证 Antigravity 通过单次启动代理恢复账号及模型列表。
-- **自动化测试**。[GitHub Actions](https://github.com/BeatsAD/GAproxy-skill/actions/workflows/checks.yml) 在 Windows 与 macOS 验证探测脚本、代理拒绝与回环请求，并在 Windows 验证 PowerShell 示例语法和子进程环境变量。Windows 上的真实账号登录仍需端到端实机验收。
+- **自动化测试**。[GitHub Actions](https://github.com/BeatsAD/GAproxy-skill/actions/workflows/checks.yml) 在 Windows 与 macOS 验证安装、升级、回退和无凭据探测，并在 Windows 验证 PowerShell 示例语法和子进程环境变量。各 AI 客户端的 Skill 识别和 Windows 上的真实账号登录以实机验收为准。
 
 反馈问题时，提供系统和应用版本、出错阶段、错误类型及两条探测结果即可。请把账号详情、完整授权 URL、授权码、令牌和原始日志留在本机。
 
