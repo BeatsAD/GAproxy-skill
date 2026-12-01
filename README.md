@@ -42,3 +42,7 @@ python3 scripts/probe_google_token.py --proxy http://127.0.0.1:7897
 - **Gemini。** 回调已到达，添加进程代理变量后仍超时。经用户确认开启 Clash Verge TUN 后，令牌交换成功，退出重开仍能进入聊天界面。
 
 报告问题时，附上 macOS 和应用版本、出错阶段、错误类型及两条探测结果即可。请保留原始日志和浏览器授权链接在本机。
+
+## 许可证
+
+[MIT](LICENSE)
