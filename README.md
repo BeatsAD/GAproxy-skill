@@ -10,7 +10,7 @@ Fix network-related sign-in failures in Gemini and Antigravity on Windows and ma
 
 ## 两句话安装和修复
 
-在故障电脑的 AI 工具里，使用能访问本机文件或终端的会话。适用于豆包工作「本地电脑」、TRAE、WorkBuddy、千问办公、Qwen Code 以及下方列出的其他工具。
+在故障电脑的 AI 工具里，使用能访问本机文件或终端的会话。适用于豆包工作「本地电脑」、TRAE、WorkBuddy、千问办公、Qwen Code 等工具。[支持工具列表](INSTALL.md#确认要安装到哪款工具)
 
 **第一句话，自动安装。**
 
@@ -26,6 +26,10 @@ Fix network-related sign-in failures in Gemini and Antigravity on Windows and ma
 
 两步由 AI 工具执行。系统或工具弹出的权限批准仍由你确认，Google 账号授权也由你完成。安装目录和验证步骤见[自动安装入口](INSTALL.md)。
 
+<a name="在-ai-编程工具中使用"></a>
+
+自动安装受限时，参阅[手动安装与兼容说明](docs/manual-install.md)或[国产 AI 工具指南](docs/chinese-ai-tools.md)。
+
 已有旧版时，对同一个 AI 工具说「请按自动安装入口升级 GAproxy-skill，并告诉我旧版备份路径」。需要恢复旧版时，让工具使用安装器报告的备份路径回退。[升级与回退](INSTALL.md#已安装旧版时升级或回退)
 
 ## 什么情况适合用
@@ -40,47 +44,6 @@ Fix network-related sign-in failures in Gemini and Antigravity on Windows and ma
 
 - [Windows 指南](skills/google-desktop-oauth-triage/references/windows.md) 包含 Windows 系统代理和 WinHTTP 检查、PowerShell 下的连通性对照与单次启动代理。Windows 上的 Gemini 网页、PWA 和 Chrome 集成按浏览器流程排查。[Gemini in Chrome](https://support.google.com/gemini/answer/16283624)
 - [macOS 指南](skills/google-desktop-oauth-triage/references/macos.md) 包含 Gemini、Antigravity 的日志位置、单次启动代理与 TUN 验收。
-
-## 在 AI 编程工具中使用
-
-### 国产 AI 工具
-
-优先使用上方的自动安装指令。下表也列出了工具内的导入入口。
-
-| 工具 | 导入入口 | 执行位置 |
-| --- | --- | --- |
-| 豆包电脑版／豆包工作 | 在豆包工作的技能页上传解压后的目录 | 选择故障机器的「本地电脑」 |
-| TRAE | 把 Skill 文件夹复制到项目的 `.trae/skills/`，也可通过「技能与命令」导入 | 打开本地项目，使用 Agent 的本机终端 |
-| 腾讯 WorkBuddy | 在技能页用「上传技能」导入独立 ZIP | 桌面端新建本地任务 |
-| 千问 | 千问办公导入 Skill 目录。Qwen Code 使用 `.qwen/skills/` 或 `~/.qwen/skills/` | 选择千问办公的本机任务，或从故障机器启动 Qwen Code |
-
-每款工具的导入步骤、可直接发送的修复提示词，以及会话只能提供文字指导时的做法见[国产 AI 工具指南](docs/chinese-ai-tools.md)。
-
-### 其他 AI 编程工具
-
-将独立 Skill ZIP 解压，把其中的 `google-desktop-oauth-triage/` **整个文件夹**复制到下表的任一适用目录。如果用的是[仓库源码 ZIP](https://github.com/BeatsAD/GAproxy-skill/archive/refs/heads/main.zip)或克隆仓库，取其中 `skills/google-desktop-oauth-triage/`。保留 `SKILL.md`、`references/` 和 `scripts/` 的相对位置。Windows 中 `~` 指当前用户目录，通常是 `%USERPROFILE%`。项目目录以打开的项目根目录为基准。
-
-| 工具 | 个人目录 | 项目目录 | 官方文档 |
-| --- | --- | --- | --- |
-| Codex | `~/.agents/skills/` | `.agents/skills/` | [安装示例](https://developers.openai.com/api/reference/cli#installation) |
-| Claude Code | `~/.claude/skills/` | `.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
-| Cursor | `~/.cursor/skills/` | `.cursor/skills/` | [Skills](https://cursor.com/help/customization/skills) |
-| GitHub Copilot（VS Code 或 CLI） | `~/.copilot/skills/` | `.github/skills/` | [VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) · [CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
-| Gemini CLI | `~/.gemini/skills/` | `.gemini/skills/` | [Skills](https://geminicli.com/docs/cli/skills/) |
-| Google Antigravity | `~/.gemini/config/skills/` | `.agents/skills/` | [Skills](https://antigravity.google/docs/skills?tab=ide) |
-| Windsurf / Devin Local | 现行 Devin Local 使用 `~/.config/devin/skills/` | `.windsurf/skills/` | [Skills](https://docs.devin.ai/desktop/devin-local/customizations#skills) |
-| OpenCode | `~/.config/opencode/skills/` | `.opencode/skills/` | [Skills](https://opencode.ai/docs/skills/) |
-
-安装后启动新会话，选择 `google-desktop-oauth-triage`，或直接把下面的请求发给工具。工具没有 Skills 功能时，打开仓库作为工作区，让它读取清单和平台参考文件。
-
-```text
-请读取 skills/google-desktop-oauth-triage/SKILL.md 和适合当前系统的参考文件。
-Antigravity 网页授权成功了，桌面端仍停在登录页。请先查本机日志和代理连通性，再根据证据提出修复。
-```
-
-检查本机进程、代理或路由时，在出问题的机器上使用能运行本机命令的会话。使用远程 Agent、云环境、WSL 或容器时，可在故障主机按平台指南运行命令，再把脱敏结果交给 AI 分析。如果故障影响了当前 AI 工具自己的登录，可用另一款工具或直接运行命令。
-
-旧版 `macos-google-oauth-triage` 的仓库地址和入口仍可用。旧版 Git 安装更新后会转到新版清单，新安装用 `google-desktop-oauth-triage` 文件夹。
 
 ## 在终端单独检查
 
