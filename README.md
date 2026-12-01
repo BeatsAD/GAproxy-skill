@@ -1,8 +1,8 @@
-# Google Desktop OAuth Triage
+# GAproxy-skill
 
-跨 Windows 和 macOS 的 [Agent Skill](skills/google-desktop-oauth-triage/SKILL.md)，用于排查 Gemini、Antigravity 等桌面应用的 Google 登录。典型表现是网页授权成功，客户端仍停在登录页，或更新重启后账号与模型列表同时加载失败。
+用于修复 Gemini、Antigravity 客户端登录网络故障的 [Agent Skill](skills/google-desktop-oauth-triage/SKILL.md)，支持 Windows 和 macOS。遇到网页授权成功、客户端仍停在登录页，或更新重启后账号与模型列表同时加载失败时，排查 Google OAuth 请求是否经代理、VPN 或 TUN 到达 Google。
 
-Diagnose Google desktop sign-in on Windows and macOS. Use the same skill with your preferred coding agent, or follow the platform guides from a local terminal.
+Fix network-related sign-in failures in Gemini and Antigravity on Windows and macOS. Use this skill with your coding agent or follow the platform guides from a local terminal.
 
 ## 选择平台
 
@@ -11,7 +11,7 @@ Diagnose Google desktop sign-in on Windows and macOS. Use the same skill with yo
 
 ## 在 AI 编程工具中使用
 
-克隆仓库或[下载 ZIP](https://github.com/BeatsAD/macos-google-oauth-triage/archive/refs/heads/main.zip)。把 `skills/google-desktop-oauth-triage/` **整个文件夹**复制到下表的任一适用目录。保留 `SKILL.md`、`references/` 和 `scripts/` 的相对位置。Windows 中 `~` 指当前用户目录，通常是 `%USERPROFILE%`。项目目录以打开的项目根目录为基准。
+克隆仓库或[下载 ZIP](https://github.com/BeatsAD/GAproxy-skill/archive/refs/heads/main.zip)。把 `skills/google-desktop-oauth-triage/` **整个文件夹**复制到下表的任一适用目录。保留 `SKILL.md`、`references/` 和 `scripts/` 的相对位置。Windows 中 `~` 指当前用户目录，通常是 `%USERPROFILE%`。项目目录以打开的项目根目录为基准。
 
 | 工具 | 个人目录 | 项目目录 | 官方文档 |
 | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ py -3 skills/google-desktop-oauth-triage/scripts/probe_google_token.py --proxy h
 ## 验证范围
 
 - **macOS 实机**。已验证 Gemini 开启 Clash Verge TUN 后完成登录并在重开后进入聊天界面。已验证 Antigravity 通过单次启动代理恢复账号及模型列表。
-- **自动化测试**。[GitHub Actions](https://github.com/BeatsAD/macos-google-oauth-triage/actions/workflows/checks.yml) 在 Windows 与 macOS 验证探测脚本、代理拒绝与回环请求，并在 Windows 验证 PowerShell 示例语法和子进程环境变量。Windows 上的真实账号登录仍需端到端实机验收。
+- **自动化测试**。[GitHub Actions](https://github.com/BeatsAD/GAproxy-skill/actions/workflows/checks.yml) 在 Windows 与 macOS 验证探测脚本、代理拒绝与回环请求，并在 Windows 验证 PowerShell 示例语法和子进程环境变量。Windows 上的真实账号登录仍需端到端实机验收。
 
 反馈问题时，提供系统和应用版本、出错阶段、错误类型及两条探测结果即可。请把账号详情、完整授权 URL、授权码、令牌和原始日志留在本机。
 

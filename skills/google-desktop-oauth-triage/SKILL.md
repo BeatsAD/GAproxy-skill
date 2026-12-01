@@ -1,6 +1,6 @@
 ---
 name: google-desktop-oauth-triage
-description: 排查 Windows 或 macOS 上 Gemini、Antigravity 等桌面应用的 Google OAuth 登录故障，包括网页授权成功但应用卡住、令牌交换或刷新超时、更新重启后账号与模型列表加载失败。Diagnose Google desktop sign-in and proxy routing on Windows and macOS.
+description: 修复 Windows 或 macOS 上 Gemini、Antigravity 客户端的 Google 登录网络故障。适用于网页授权成功但应用卡住、令牌请求超时或更新后账号与模型列表加载失败，重点检查代理、VPN 与 TUN 路由。Fix proxy and VPN routing issues that prevent Gemini or Antigravity from signing in.
 ---
 
 # Google 桌面应用登录排查
