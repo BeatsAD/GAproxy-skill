@@ -1,8 +1,20 @@
 # GAproxy-skill
 
-用于修复 Gemini、Antigravity 客户端登录网络故障的 [Agent Skill](skills/google-desktop-oauth-triage/SKILL.md)，支持 Windows 和 macOS。遇到网页授权成功、客户端仍停在登录页，或更新重启后账号与模型列表同时加载失败时，排查 Google OAuth 请求是否经代理、VPN 或 TUN 到达 Google。
+![GAproxy-skill 封面，展示客户端经代理完成登录的路径](assets/readme-cover.webp)
+
+修复 **Gemini 和 Antigravity 客户端**因代理、VPN 或 TUN 路由异常导致的 Google 登录失败。支持 **Windows 和 macOS**，可交给 AI 编程工具排查，也可直接在本机终端执行。
 
 Fix network-related sign-in failures in Gemini and Antigravity on Windows and macOS. Use this skill with your coding agent or follow the platform guides from a local terminal.
+
+[下载 ZIP](https://github.com/BeatsAD/GAproxy-skill/archive/refs/heads/main.zip) · [查看 Skill](skills/google-desktop-oauth-triage/SKILL.md) · [Windows 指南](skills/google-desktop-oauth-triage/references/windows.md) · [macOS 指南](skills/google-desktop-oauth-triage/references/macos.md)
+
+## 什么情况适合用
+
+- 浏览器提示授权成功，Gemini 或 Antigravity 仍停在登录页。
+- Antigravity 更新重启后，账号和模型列表同时加载失败。
+- 客户端日志显示 Google OAuth 令牌交换或刷新超时，需要确认请求实际走哪条网络路径。
+
+先看本机日志确定失败阶段，再对照系统路由和显式代理的连通性。修复后用一次真实登录核对客户端能否取得令牌，并恢复聊天界面或模型列表。
 
 ## 选择平台
 
@@ -11,7 +23,7 @@ Fix network-related sign-in failures in Gemini and Antigravity on Windows and ma
 
 ## 在 AI 编程工具中使用
 
-克隆仓库或[下载 ZIP](https://github.com/BeatsAD/GAproxy-skill/archive/refs/heads/main.zip)。把 `skills/google-desktop-oauth-triage/` **整个文件夹**复制到下表的任一适用目录。保留 `SKILL.md`、`references/` 和 `scripts/` 的相对位置。Windows 中 `~` 指当前用户目录，通常是 `%USERPROFILE%`。项目目录以打开的项目根目录为基准。
+克隆仓库或解压 ZIP，把 `skills/google-desktop-oauth-triage/` **整个文件夹**复制到下表的任一适用目录。保留 `SKILL.md`、`references/` 和 `scripts/` 的相对位置。Windows 中 `~` 指当前用户目录，通常是 `%USERPROFILE%`。项目目录以打开的项目根目录为基准。
 
 | 工具 | 个人目录 | 项目目录 | 官方文档 |
 | --- | --- | --- | --- |
