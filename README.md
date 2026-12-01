@@ -1,48 +1,66 @@
-# macOS Google OAuth Triage
+# Google Desktop OAuth Triage
 
-用于排查 macOS 上 Gemini、Antigravity 等桌面应用的 Google 登录故障。典型表现是网页提示授权完成，客户端仍停在登录页，或更新重启后账号和模型列表同时消失。
+跨 Windows 和 macOS 的 [Agent Skill](skills/google-desktop-oauth-triage/SKILL.md)，用于排查 Gemini、Antigravity 等桌面应用的 Google 登录。典型表现是网页授权成功，客户端仍停在登录页，或更新重启后账号与模型列表同时加载失败。
 
-This Codex skill traces Google desktop sign-in failures from browser authorization through token exchange. It includes a credential-free probe for comparing system routing with an explicit local proxy.
+Diagnose Google desktop sign-in on Windows and macOS. Use the same skill with your preferred coding agent, or follow the platform guides from a local terminal.
 
-## 安装到 Codex
+## 选择平台
 
-在出现故障的 Mac 上运行 Codex。将整个仓库克隆到个人 Skill 目录，或下载 GitHub ZIP 后，把解压目录重命名为 `macos-google-oauth-triage` 再移入该目录。目录中应同时包含 `SKILL.md` 和 `scripts/`。[Codex Skill 安装目录](https://developers.openai.com/api/reference/cli#installation)
+- [Windows 指南](skills/google-desktop-oauth-triage/references/windows.md) 包含 Windows 系统代理和 WinHTTP 检查、PowerShell 下的连通性对照与单次启动代理。Windows 上的 Gemini 网页、PWA 和 Chrome 集成按浏览器流程排查。[Gemini in Chrome](https://support.google.com/gemini/answer/16283624)
+- [macOS 指南](skills/google-desktop-oauth-triage/references/macos.md) 包含 Gemini、Antigravity 的日志位置、单次启动代理与 TUN 验收。
 
-```bash
-mkdir -p "$HOME/.agents/skills"
-git clone --depth 1 https://github.com/BeatsAD/macos-google-oauth-triage.git \
-  "$HOME/.agents/skills/macos-google-oauth-triage"
-```
+## 在 AI 编程工具中使用
 
-在 Codex 对话中输入：
+克隆仓库或[下载 ZIP](https://github.com/BeatsAD/macos-google-oauth-triage/archive/refs/heads/main.zip)。把 `skills/google-desktop-oauth-triage/` **整个文件夹**复制到下表的任一适用目录。保留 `SKILL.md`、`references/` 和 `scripts/` 的相对位置。Windows 中 `~` 指当前用户目录，通常是 `%USERPROFILE%`。项目目录以打开的项目根目录为基准。
+
+| 工具 | 个人目录 | 项目目录 | 官方文档 |
+| --- | --- | --- | --- |
+| Codex | `~/.agents/skills/` | `.agents/skills/` | [安装示例](https://developers.openai.com/api/reference/cli#installation) |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Cursor | `~/.cursor/skills/` | `.cursor/skills/` | [Skills](https://cursor.com/help/customization/skills) |
+| GitHub Copilot（VS Code 或 CLI） | `~/.copilot/skills/` | `.github/skills/` | [VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) · [CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
+| Gemini CLI | `~/.gemini/skills/` | `.gemini/skills/` | [Skills](https://geminicli.com/docs/cli/skills/) |
+| Google Antigravity | `~/.gemini/config/skills/` | `.agents/skills/` | [Skills](https://antigravity.google/docs/skills?tab=ide) |
+| Windsurf / Devin Local | 现行 Devin Local 使用 `~/.config/devin/skills/` | `.windsurf/skills/` | [Skills](https://docs.devin.ai/desktop/devin-local/customizations#skills) |
+| OpenCode | `~/.config/opencode/skills/` | `.opencode/skills/` | [Skills](https://opencode.ai/docs/skills/) |
+
+安装后启动新会话，选择 `google-desktop-oauth-triage`，或直接把下面的请求发给工具。工具没有 Skills 功能时，打开仓库作为工作区，让它读取清单和平台参考文件。
 
 ```text
-$macos-google-oauth-triage Gemini 网页提示授权完成，但桌面端一直停在欢迎页。请先读取日志并对照代理连通性。
+请读取 skills/google-desktop-oauth-triage/SKILL.md 和适合当前系统的参考文件。
+Antigravity 网页授权成功了，桌面端仍停在登录页。请先查本机日志和代理连通性，再根据证据提出修复。
 ```
 
-## 单独检查令牌接口
+检查本机进程、代理或路由时，在出问题的机器上使用能运行本机命令的会话。使用远程 Agent、云环境、WSL 或容器时，可在故障主机按平台指南运行命令，再把脱敏结果交给 AI 分析。如果故障影响了当前 AI 工具自己的登录，可用另一款工具或直接运行命令。
 
-脚本需要 Python 3 和 curl。在仓库根目录运行，将示例的端口替换成当前本机代理实际监听的端口。省略 `--proxy` 时仅测试系统路由。
+旧版 `macos-google-oauth-triage` 的仓库地址和入口仍可用。旧版 Git 安装更新后会转到新版清单，新安装用 `google-desktop-oauth-triage` 文件夹。
+
+## 在终端单独检查
+
+从仓库根目录运行以下命令，把示例端口换成已经核实的本地 HTTP 代理端口。省略 `--proxy` 时仅测试系统路由。两份平台指南也提供直接使用 curl 的命令。
 
 ```bash
-python3 scripts/probe_google_token.py --proxy http://127.0.0.1:7897
+python3 skills/google-desktop-oauth-triage/scripts/probe_google_token.py --proxy http://127.0.0.1:7897
+```
+
+```powershell
+py -3 skills/google-desktop-oauth-triage/scripts/probe_google_token.py --proxy http://127.0.0.1:7897
 ```
 
 | 结果 | 可以判断什么 |
 | --- | --- |
-| 系统路由超时，显式代理返回 HTTP 400 | 代理路径已收到响应。结合客户端日志和连接记录，检查应用请求是否走了这条路径。 |
-| 两条都返回 HTTP 400 | 两条探测都收到响应。TUN 或 VPN 已开启时，第一条也可能经过它。要确认客户端登录结果，仍需查看实际登录请求。 |
-| 两条都超时，或 `http=000` | 探测没有收到 HTTP 响应。结合 `curl_exit` 检查 DNS、连接、TLS 或代理出口。 |
+| 系统路由超时，显式代理返回 `http=400` | 代理路径已收到 HTTP 响应。结合客户端日志和连接记录，确认应用请求走了哪条路径。 |
+| 两条都返回 `http=400` | 两条探测都收到回应。TUN 或 VPN 已开启时，系统路由探测也可能经过它。 |
+| `http=000`，`proxy_connect=407` | HTTP 代理拒绝建立隧道。检查代理选取和授权要求。 |
+| `http=000` 且 curl 非零退出 | 此次探测没收到目标 HTTP 响应。结合 `curl_exit` 检查 DNS、连接、TLS 或代理出口。 |
 
-脚本发送缺少凭据的 POST，因此 HTTP 400 是预期结果，只能验证连通性。`proxy_connect` 是 HTTP 代理的 CONNECT 状态，`http` 才是后续请求收到的 HTTP 状态。脚本只输出状态和耗时，不更改代理或 DNS。
+脚本发送缺少凭据的 POST，所以 HTTP 400 是预期结果。`proxy_connect=200` 表示代理建立了隧道，`http` 是后续请求的状态码。真实登录是否成功，以客户端换取令牌及界面状态为准。脚本只读，不改代理、DNS 或应用设置。
 
-## 已验证的案例
+## 验证范围
 
-- **Antigravity。** 浏览器回调已到达，桌面端换令牌超时。为该次启动带上代理后，账号和模型列表恢复。应用更新重启后曾丢失本次启动的代理配置。
-- **Gemini。** 回调已到达，添加进程代理变量后仍超时。经用户确认开启 Clash Verge TUN 后，令牌交换成功，退出重开仍能进入聊天界面。
+- **macOS 实机**。已验证 Gemini 开启 Clash Verge TUN 后完成登录并在重开后进入聊天界面。已验证 Antigravity 通过单次启动代理恢复账号及模型列表。
+- **自动化测试**。[GitHub Actions](https://github.com/BeatsAD/macos-google-oauth-triage/actions/workflows/checks.yml) 在 Windows 与 macOS 验证探测脚本、代理拒绝与回环请求，并在 Windows 验证 PowerShell 示例语法和子进程环境变量。Windows 上的真实账号登录仍需端到端实机验收。
 
-报告问题时，附上 macOS 和应用版本、出错阶段、错误类型及两条探测结果即可。请保留原始日志和浏览器授权链接在本机。
+反馈问题时，提供系统和应用版本、出错阶段、错误类型及两条探测结果即可。请把账号详情、完整授权 URL、授权码、令牌和原始日志留在本机。
 
-## 许可证
-
-[MIT](LICENSE)
+[MIT 许可证](LICENSE)

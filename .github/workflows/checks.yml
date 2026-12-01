@@ -1,0 +1,50 @@
+name: Cross-platform checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Test the probe with local endpoints
+        run: python -B -m unittest discover -s tests -v
+      - name: Verify Windows PowerShell syntax and child-process environment
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $path = 'skills/google-desktop-oauth-triage/references/windows.md'
+          $examples = [regex]::Matches((Get-Content -Raw -Encoding UTF8 -LiteralPath $path), '(?ms)^```powershell\r?\n(.*?)^```')
+          if ($examples.Count -eq 0) { throw 'No PowerShell examples found.' }
+          foreach ($example in $examples) {
+            $tokens = $null
+            $errors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseInput($example.Groups[1].Value, [ref] $tokens, [ref] $errors)
+            if ($errors.Count -gt 0) { throw ($errors -join "`n") }
+          }
+
+          $startInfo = New-Object System.Diagnostics.ProcessStartInfo
+          $startInfo.FileName = Join-Path $env:SystemRoot 'System32\cmd.exe'
+          $startInfo.Arguments = '/d /c echo %OAUTH_PROBE_CHILD_TEST%'
+          $startInfo.UseShellExecute = $false
+          $startInfo.RedirectStandardOutput = $true
+          $startInfo.EnvironmentVariables['OAUTH_PROBE_CHILD_TEST'] = 'local-proxy-fixture'
+          $child = [System.Diagnostics.Process]::Start($startInfo)
+          $result = $child.StandardOutput.ReadToEnd().Trim()
+          $child.WaitForExit()
+          if ($child.ExitCode -ne 0 -or $result -ne 'local-proxy-fixture') {
+            throw 'The child process did not receive the test environment variable.'
+          }
