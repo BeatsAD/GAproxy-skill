@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Test the probe with local endpoints
+      - name: Test local installation and the connectivity probe
         run: python -B -m unittest discover -s tests -v
       - name: Verify Windows PowerShell syntax and child-process environment
         if: runner.os == 'Windows'

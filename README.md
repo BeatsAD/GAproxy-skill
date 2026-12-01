@@ -8,6 +8,24 @@ Fix network-related sign-in failures in Gemini and Antigravity on Windows and ma
 
 [下载独立 Skill ZIP](https://github.com/BeatsAD/GAproxy-skill/releases/latest/download/google-desktop-oauth-triage.zip) · [国产 AI 工具指南](docs/chinese-ai-tools.md) · [查看 Skill](skills/google-desktop-oauth-triage/SKILL.md) · [Windows 指南](skills/google-desktop-oauth-triage/references/windows.md) · [macOS 指南](skills/google-desktop-oauth-triage/references/macos.md)
 
+## 两句话安装和修复
+
+在故障电脑的 AI 工具里，使用能访问本机文件或终端的会话。适用于豆包工作「本地电脑」、TRAE、WorkBuddy、千问办公、Qwen Code 以及下方列出的其他工具。
+
+**第一句话，自动安装。**
+
+```text
+请读取 https://raw.githubusercontent.com/BeatsAD/GAproxy-skill/main/INSTALL.md，直接把 GAproxy-skill 安装到当前 AI 工具，并验证安装结果。
+```
+
+**第二句话，调用修复。** 将示例中的 Gemini 换成实际出问题的应用。
+
+```text
+请使用已安装的 google-desktop-oauth-triage 修复这台电脑的 Gemini 客户端登录失败，必要时直接读取本机 SKILL.md，并验收退出重开后的登录状态。
+```
+
+两步由 AI 工具执行。系统或工具弹出的权限批准仍由你确认，Google 账号授权也由你完成。安装目录和验证步骤见[自动安装入口](INSTALL.md)。
+
 ## 什么情况适合用
 
 - 浏览器提示授权成功，Gemini 或 Antigravity 仍停在登录页。
@@ -24,6 +42,8 @@ Fix network-related sign-in failures in Gemini and Antigravity on Windows and ma
 ## 在 AI 编程工具中使用
 
 ### 国产 AI 工具
+
+优先使用上方的自动安装指令。下表也列出了工具内的导入入口。
 
 | 工具 | 导入入口 | 执行位置 |
 | --- | --- | --- |

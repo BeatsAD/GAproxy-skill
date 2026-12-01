@@ -1,6 +1,8 @@
 # 用国产 AI 工具修复 Gemini 和 Antigravity 登录
 
-[下载独立 Skill ZIP](https://github.com/BeatsAD/GAproxy-skill/releases/latest/download/google-desktop-oauth-triage.zip)。直接导入 ZIP，或按工具说明解压，把 `google-desktop-oauth-triage` 整个文件夹交给工具。目录内的 `SKILL.md`、`references/` 和 `scripts/` 需要放在一起。
+优先发送 [README 中的两句话](../README.md#两句话安装和修复)。第一句让 AI 按[自动安装入口](../INSTALL.md)定位技能目录并完成安装，第二句调用已安装的技能修复登录。
+
+如果工具的本地权限限制了自动安装，可以使用下面的导入入口。[下载独立 Skill ZIP](https://github.com/BeatsAD/GAproxy-skill/releases/latest/download/google-desktop-oauth-triage.zip)。直接导入 ZIP，或按工具说明解压，把 `google-desktop-oauth-triage` 整个文件夹交给工具。目录内的 `SKILL.md`、`references/` 和 `scripts/` 需要放在一起。
 
 排查 Gemini 或 Antigravity 时，在出现问题的 Windows 或 Mac 上打开 AI 工具的本地会话。系统代理、进程环境、回环端口和 TUN 路由都是主机相关的。
 
