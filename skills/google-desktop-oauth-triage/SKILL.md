@@ -5,11 +5,13 @@ description: 修复 Windows 或 macOS 上 Gemini、Antigravity 客户端的 Goog
 
 # Google 桌面应用登录排查
 
-确认有故障的应用、它所在的操作系统和本机执行权限。Windows 应用的日志与流量应在 Windows 主机上检查。如果 AI 工具运行在云端、WSL、容器或其他主机，用相应参考里的命令指导用户在故障主机运行，并接收脱敏结果。用户只要求分析时，保持只读。
+确认有故障的应用、它所在的操作系统和本机执行权限。日志与流量应在故障应用所在的主机上检查。即使会话能读取本机附件，也要确认终端和 `localhost` 对应同一台故障主机。会话只能聊天，或命令在云端、WSL、容器或其他主机执行时，把相应参考里的命令交给用户在故障主机运行，并接收脱敏结果。用户只要求分析时，保持只读。
 
 - macOS 查看 [macOS 排查与修复](references/macos.md)。
 - Windows 查看 [Windows 排查与修复](references/windows.md)。
 - 如果入口是网页、PWA 或 Gemini in Chrome，先查实际浏览器配置、Google 账号和网站会话。根据应用版本和日志确认是否另外存在原生客户端的 OAuth 回调与令牌请求。
+
+若导入界面只保留了 `SKILL.md`，请从原包定位对应的 `references/` 和 `scripts/`，再继续排查。
 
 ## 从日志确定失败阶段
 

@@ -6,7 +6,7 @@
 
 Fix network-related sign-in failures in Gemini and Antigravity on Windows and macOS. Use this skill with your coding agent or follow the platform guides from a local terminal.
 
-[下载 ZIP](https://github.com/BeatsAD/GAproxy-skill/archive/refs/heads/main.zip) · [查看 Skill](skills/google-desktop-oauth-triage/SKILL.md) · [Windows 指南](skills/google-desktop-oauth-triage/references/windows.md) · [macOS 指南](skills/google-desktop-oauth-triage/references/macos.md)
+[下载独立 Skill ZIP](https://github.com/BeatsAD/GAproxy-skill/releases/latest/download/google-desktop-oauth-triage.zip) · [国产 AI 工具指南](docs/chinese-ai-tools.md) · [Windows 指南](skills/google-desktop-oauth-triage/references/windows.md) · [macOS 指南](skills/google-desktop-oauth-triage/references/macos.md)
 
 ## 什么情况适合用
 
@@ -23,7 +23,20 @@ Fix network-related sign-in failures in Gemini and Antigravity on Windows and ma
 
 ## 在 AI 编程工具中使用
 
-克隆仓库或解压 ZIP，把 `skills/google-desktop-oauth-triage/` **整个文件夹**复制到下表的任一适用目录。保留 `SKILL.md`、`references/` 和 `scripts/` 的相对位置。Windows 中 `~` 指当前用户目录，通常是 `%USERPROFILE%`。项目目录以打开的项目根目录为基准。
+### 国产 AI 工具
+
+| 工具 | 导入入口 | 执行位置 |
+| --- | --- | --- |
+| 豆包电脑版／豆包工作 | 在豆包工作的技能页上传解压后的目录 | 选择故障机器的「本地电脑」 |
+| TRAE | 把 Skill 文件夹复制到项目的 `.trae/skills/`，也可通过「技能与命令」导入 | 打开本地项目，使用 Agent 的本机终端 |
+| 腾讯 WorkBuddy | 在技能页用「上传技能」导入独立 ZIP | 桌面端新建本地任务 |
+| 千问 | 千问办公导入 Skill 目录。Qwen Code 使用 `.qwen/skills/` 或 `~/.qwen/skills/` | 选择千问办公的本机任务，或从故障机器启动 Qwen Code |
+
+每款工具的导入步骤、可直接发送的修复提示词，以及会话只能提供文字指导时的做法见[国产 AI 工具指南](docs/chinese-ai-tools.md)。
+
+### 其他 AI 编程工具
+
+将独立 Skill ZIP 解压，把其中的 `google-desktop-oauth-triage/` **整个文件夹**复制到下表的任一适用目录。如果用的是[仓库源码 ZIP](https://github.com/BeatsAD/GAproxy-skill/archive/refs/heads/main.zip)或克隆仓库，取其中 `skills/google-desktop-oauth-triage/`。保留 `SKILL.md`、`references/` 和 `scripts/` 的相对位置。Windows 中 `~` 指当前用户目录，通常是 `%USERPROFILE%`。项目目录以打开的项目根目录为基准。
 
 | 工具 | 个人目录 | 项目目录 | 官方文档 |
 | --- | --- | --- | --- |
